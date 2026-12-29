@@ -1084,15 +1084,28 @@
         </div>
         <div class="reflection-box">
           <p>
-            Progression from Lab 1 through GULP v2 shifted my perspective from
-            building isolated screens to engineering resilient, connected mobile
-            systems. My background in Network Technology helped me reason about
-            latency, retry policies, and offline-first synchronization when
-            integrating Room with APIs and cloud backends. Designing around SDG
-            3 also kept usability and accessibility front and center, ensuring
-            technical complexity stayed hidden behind an intuitive interface.
-            Moving forward, I aim to deepen my expertise in automated testing,
-            telemetry, and secure mobile-cloud architectures.
+            Moving from Lab 1 to GULP v2 forced me to debug real architecture
+            failures rather than just UI layout quirks. Early on, clipped text in
+            Compose and unhoisted <code>TextField</code> state caused stale
+            inputs, while importing Material Theme Builder tokens initially
+            broke color references until I aligned them with
+            <code>MaterialTheme.colorScheme</code>. The hardest setbacks came
+            when state crossed boundaries: rotating the emulator in Lab 4 wiped
+            local form values until I moved them into a <code>ViewModel</code>,
+            and in Lab 5, DAO inserts crashed off the coroutine context until I
+            switched writes to <code>suspend</code> functions, enforced a
+            singleton database, and observed <code>Flow</code>. In Project 1
+            (GULP v1), scoping separate <code>ViewModel</code> instances per
+            route meant logged water never updated History or Calculator, which I
+            fixed by sharing one <code>ViewModel</code> across the
+            <code>NavHost</code> back stack without Room or Firebase. In Project 2
+            (GULP v2), combining Room, Retrofit, sensor input, and Firestore
+            produced duplicate entries on reconnect and timeout crashes
+            offline. Making Room the single source of truth, guarding callbacks
+            with loading/error states, and keying Firestore syncs resolved it.
+            My Network Technology background directly shaped how I handled
+            retries, latency, and offline-first sync while keeping SDG 3
+            hydration tracking usable.
           </p>
         </div>
       </section>
